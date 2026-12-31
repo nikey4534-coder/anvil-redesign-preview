@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get started — Anvil</title>
+  <meta name="description" content="Create your Anvil workspace and start tracing AI requests in ten lines of SDK." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-brand-pane">
+      <div>
+        <a href="/" data-home class="brand" style="color: var(--ink-on-iron);">
+          <span class="brand__mark" style="background: var(--bg-surface); color: var(--bg-iron);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M2 7.5H22V10.5L18.5 13H16.5L18 18.5H21V21H3V18.5H6L7.5 13H6.5C3.6 13 2 10.7 2 7.5Z" fill="currentColor"/>
+              <rect x="6" y="4" width="13" height="2" fill="#D9481E"/>
+            </svg>
+          </span>
+          <span class="brand__name" style="color: var(--ink-on-iron);">Anvil</span>
+        </a>
+      </div>
+
+      <div>
+        <div class="section-index" style="color: var(--ink-on-iron-muted);">
+          <span class="section-index__num">ONBOARDING</span>
+          <span class="section-index__rule" style="background: #3d3932;"></span>
+          <span>10 lines of SDK</span>
+        </div>
+        <h2 style="margin: 0 0 14px; font-family: var(--font-display); font-size: 34px; line-height: 1.08; letter-spacing: -0.035em;">
+          Your first trace arrives in under a minute.
+        </h2>
+        <p style="margin: 0 0 20px; color: var(--ink-on-iron-muted); max-width: 44ch; line-height: 1.6;">
+          Hosted demo accounts are shared and periodically reset. For private production prompts, clone the MIT repo and run <code class="mono" style="color: var(--ink-on-iron);">docker compose up</code>.
+        </p>
+        <div class="mono" style="padding: 12px 14px; background: var(--bg-iron-elevated); border: 1px solid var(--bg-iron-border); border-radius: 4px; font-size: 12px; color: var(--ink-on-iron-muted);">
+          <span style="color: var(--ember);">$</span> pip install anvil-sdk
+        </div>
+      </div>
+
+      <div class="mono" style="font-size: 12px; color: var(--ink-on-iron-muted);">
+        No caps · no nags · no data leaving your network
+      </div>
+    </aside>
+
+    <main class="auth-form-pane">
+      <div class="auth-card">
+        <a href="/" data-home class="mono" style="display: inline-block; font-size: 11.5px; color: var(--ink-muted); margin-bottom: 18px;">← Back to Anvil</a>
+        <h1>Get started free</h1>
+        <p class="auth-card__sub">Create a workspace and generate your first <code class="mono">ak_...</code> API key.</p>
+
+        <form id="signupForm">
+          <div class="form-field">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-input" id="name" name="name" type="text" required placeholder="Alex Rivera" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="email">Work email</label>
+            <input class="form-input" id="email" name="email" type="email" required placeholder="alex@company.com" autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-input" id="password" name="password" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn--ember btn--lg" style="width: 100%; margin-top: 6px;">
+            <span>Create workspace</span>
+            <span class="btn__arrow">→</span>
+          </button>
+        </form>
+
+        <div class="auth-feedback" id="signupFeedback" role="status">
+          <strong>Frontend redesign preview:</strong> Wire this form to Anvil's FastAPI <code class="mono">/api/auth/signup</code> endpoint or self-host via <a href="https://github.com/nishanroy561/Anvil" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">GitHub</a>.
+        </div>
+
+        <div class="auth-footer-note">
+          <span>Already have an account? <a href="/login" data-login>Sign in</a></span>
+          <a href="https://github.com/nishanroy561/Anvil" target="_blank" rel="noopener noreferrer">Self-host ↗</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      document.querySelectorAll("[data-home]").forEach((a) => a.setAttribute("href", "../index.html"));
+      document.querySelectorAll("[data-login]").forEach((a) => a.setAttribute("href", "../login/index.html"));
+    }
+    document.getElementById("signupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("signupFeedback").classList.add("is-visible");
+    });
+  </script>
+</body>
+</html>

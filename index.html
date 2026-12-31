@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anvil — Open-source LLM observability and evaluation platform</title>
+  <meta name="description" content="LLM observability and evaluation platform. Trace every AI request span by span — each retrieval, prompt, and model call with the tokens and dollars it burned. Ten lines of SDK. Self-hosted. MIT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Hosted Demo Notice Bar -->
+    <div class="demo-strip" role="region" aria-label="Hosted demo notice">
+      <div class="container demo-strip__inner">
+        <div class="demo-strip__notice">
+          <span class="status-led" aria-hidden="true"></span>
+          <span>
+            <strong>Hosted demo</strong> — data is shared and may be reset. Want your own?
+            <a class="demo-strip__link" href="https://github.com/nishanroy561/Anvil" target="_blank" rel="noopener noreferrer">Clone the repo</a>
+            and run <code class="mono">docker compose up</code>.
+          </span>
+        </div>
+        <button type="button" class="demo-strip__cmd" data-copy="git clone https://github.com/nishanroy561/Anvil.git && cd Anvil && docker compose up" aria-label="Copy docker compose quickstart command">
+          <span class="demo-strip__cmd-prompt">$</span>
+          <span>docker compose up</span>
+          <span class="demo-strip__cmd-state">Copy</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="site-nav" aria-label="Main">
+          <a href="#top" class="brand" aria-label="Anvil home">
+            <span class="brand__mark" aria-hidden="true">
+              <!-- Crisp geometric blacksmith anvil icon -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M2 7.5H22V10.5L18.5 13H16.5L18 18.5H21V21H3V18.5H6L7.5 13H6.5C3.6 13 2 10.7 2 7.5Z" fill="currentColor"/>
+                <rect x="6" y="4" width="13" height="2" fill="#D9481E"/>
+              </svg>
+            </span>
+            <span class="brand__name">Anvil</span>
+            <span class="brand__tag">MIT · Self-hosted</span>
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="#workbench">Trace Inspector</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#instrumentation">SDKs</a></li>
+            <li><a href="#architecture">Stack</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a class="btn btn--ghost btn--sm" href="https://github.com/nishanroy561/Anvil" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span class="github-label">GitHub</span>
+            </a>
+            <a class="btn btn--secondary btn--sm" href="/login" data-route="login">Sign in</a>
+            <a class="btn btn--primary btn--sm" href="/signup" data-route="signup">Get started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero & Live Trace Workbench -->
+      <section class="hero" aria-label="Introduction and interactive trace workbench">
+        <div class="container">
+          <div class="hero__grid">
+            <div>
+              <div class="section-index">
+                <span class="section-index__num">00</span>
+                <span class="section-index__rule" aria-hidden="true"></span>
+                <span>Open-source LLM observability</span>
+              </div>
+              <h1 class="hero__title">
+                Know exactly what your AI feature <span class="hero__title-accent">just did.</span>
+              </h1>
+              <p class="hero__subtitle">
+                Anvil traces every AI request span by span — each retrieval, prompt, and model call with the tokens and dollars it burned. Ten lines of SDK. Self-hosted. MIT.
+              </p>
+            </div>
+
+            <div class="hero__aside">
+              <div class="hero__cta-row">
+                <a class="btn btn--primary btn--lg" href="/signup" data-route="signup">
+                  <span>Start tracing</span>
+                  <span class="btn__arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="btn btn--secondary btn--lg" href="/login" data-route="login">Sign in</a>
+              </div>
+              <div class="hero__spec-line">
+                <span><span style="color: var(--ember);">$</span> docker compose up</span>
+                <button type="button" class="hero__spec-copy" data-copy="docker compose up">Copy</button>
+              </div>
+              <p class="hero__guarantees">
+                <span>no caps</span>
+                <span>no nags</span>
+                <span>no data leaving your network</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Trace Workbench -->
+          <div id="workbench" class="workbench" aria-label="Interactive trace waterfall inspector">
+            <div class="wb-header">
+              <div class="wb-trace-tabs" role="tablist" aria-label="Sample traces" id="traceTabs">
+                <!-- Populated by app.js -->
+              </div>
+              <div class="wb-url-pill" id="wbUrlPill">
+                <span class="status-led" aria-hidden="true"></span>
+                <span id="wbUrlText">anvil.local/traces/8f3a1c92</span>
+              </div>
+            </div>
+
+            <div class="wb-toolbar">
+              <div class="wb-meta">
+                <span class="wb-meta__title" id="wbTraceName">answer_question</span>
+                <span class="status-badge status-badge--ok" id="wbTraceStatus">ok</span>
+                <div class="wb-metrics" id="wbTraceMetrics">
+                  <span>1.84 s</span>
+                  <span class="wb-metrics__sep">·</span>
+                  <span>$0.0041</span>
+                  <span class="wb-metrics__sep">·</span>
+                  <span>1.9k tok</span>
+                </div>
+              </div>
+
+              <div class="wb-controls">
+                <label class="wb-search">
+                  <span class="sr-only">Filter spans</span>
+                  <input type="text" class="wb-search__input" id="wbSearchInput" placeholder="Search spans, models..." autocomplete="off" />
+                  <kbd class="wb-search__kbd">/</kbd>
+                </label>
+
+                <div class="wb-filter-group" role="group" aria-label="Filter spans by kind" id="wbFilterGroup">
+                  <button type="button" class="wb-filter-btn is-active" data-filter="all">All</button>
+                  <button type="button" class="wb-filter-btn" data-filter="llm">LLM</button>
+                  <button type="button" class="wb-filter-btn" data-filter="retrieval">Retrieval</button>
+                  <button type="button" class="wb-filter-btn" data-filter="error">Errors</button>
+                </div>
+
+                <button type="button" class="wb-action-btn wb-action-btn--ember" id="wbSlowestBtn" title="Jump to slowest span">
+                  Slowest: gpt-4o
+                </button>
+
+                <button type="button" class="wb-action-btn" id="wbReplayBtn" title="Replay trace timeline">
+                  ▶ Replay
+                </button>
+              </div>
+            </div>
+
+            <div class="wb-body">
+              <!-- Waterfall Pane -->
+              <div class="wb-waterfall-pane">
+                <div class="wf-scroll">
+                  <div class="wf-table">
+                    <div class="wf-head">
+                      <div class="wf-head__cell" id="wfSpanCount">8 SPANS</div>
+                      <div class="wf-axis" id="wfAxis">
+                        <!-- Ticks populated by app.js -->
+                      </div>
+                      <div class="wf-head__cell wf-head__cell--right">DURATION</div>
+                    </div>
+                    <div class="wf-rows" id="wfRows" role="listbox" aria-label="Trace spans">
+                      <!-- Rows populated by app.js -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wb-proportion">
+                  <div class="wb-proportion__bar" id="wfPropBar" aria-hidden="true"></div>
+                  <div class="wb-proportion__legend">
+                    <div class="wb-legend-items" id="wfPropLegend"></div>
+                    <span>Click any span to inspect I/O &amp; cost</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Span Inspector -->
+              <aside class="wb-inspector" aria-label="Selected span details">
+                <div class="ins-head">
+                  <div class="ins-head__top">
+                    <h2 class="ins-title" id="insName">gpt-4o</h2>
+                    <span class="ins-kind" id="insKind">LLM</span>
+                  </div>
+                  <div class="ins-timing" id="insTiming">+552 ms → 1,802 ms · 67.9% of total trace</div>
+                </div>
+
+                <div class="ins-kpis" id="insKpis">
+                  <!-- Populated by app.js -->
+                </div>
+
+                <div class="ins-tabs" role="tablist" aria-label="Span inspector view" id="insTabs">
+                  <button type="button" class="ins-tab is-active" data-instab="io" role="tab" aria-selected="true">Input / Output</button>
+                  <button type="button" class="ins-tab" data-instab="meta" role="tab" aria-selected="false">Metadata</button>
+                  <button type="button" class="ins-tab" data-instab="cost" role="tab" aria-selected="false">Cost</button>
+                </div>
+
+                <div class="ins-body" id="insBody">
+                  <!-- Populated by app.js -->
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities Spec Matrix -->
+      <section id="capabilities" class="section" aria-label="What Anvil does">
+        <div class="container">
+          <div class="section-index">
+            <span class="section-index__num">01</span>
+            <span class="section-index__rule" aria-hidden="true"></span>
+            <span>Capabilities</span>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Everything a production AI feature needs to explain itself.</h2>
+            <span class="section-meta">6 core primitives · zero telemetry lock-in</span>
+          </div>
+
+          <div class="spec-matrix">
+            <!-- 1. Waterfall tracing -->
+            <article class="spec-cell spec-cell--7">
+              <div>
+                <div class="spec-cell__head">
+                  <span class="spec-cell__tag">
+                    <span class="spec-cell__bar" style="background: var(--span-llm);"></span>
+                    01 · Execution Tree
+                  </span>
+                  <span class="mono" style="font-size: 11px; color: var(--ember);">CRITICAL PATH HIGHLIGHTED</span>
+                </div>
+                <h3 class="spec-cell__title">Waterfall tracing</h3>
+                <p class="spec-cell__desc">
+                  The full execution tree of every AI request — nested spans, latency proportions, and the slowest span highlighted so you look there first.
+                </p>
+              </div>
+              <div class="micro-panel mini-wf" aria-hidden="true">
+                <div class="mini-wf__row">
+                  <span>vector_search</span>
+                  <div class="mini-wf__track">
+                    <div class="mini-wf__bar" style="left: 9%; width: 15%; background: var(--span-retrieval);"></div>
+                  </div>
+                  <span style="text-align: right; color: var(--ink-muted);">241ms</span>
+                </div>
+                <div class="mini-wf__row">
+                  <span style="padding-left: 12px; color: var(--ink-secondary);">└ rerank</span>
+                  <div class="mini-wf__track">
+                    <div class="mini-wf__bar" style="left: 17%; width: 10%; background: var(--span-retrieval);"></div>
+                  </div>
+                  <span style="text-align: right; color: var(--ink-muted);">147ms</span>
+                </div>
+                <div class="mini-wf__row">
+                  <span style="color: var(--span-error);">fetch_user_ctx</span>
+                  <div class="mini-wf__track">
+                    <div class="mini-wf__bar" style="left: 9%; width: 7%; background: var(--span-error);"></div>
+                  </div>
+                  <span style="text-align: right; color: var(--span-error);">error</span>
+                </div>
+                <div class="mini-wf__row">
+                  <span style="font-weight: 600;">gpt-4o</span>
+                  <div class="mini-wf__track">
+                    <div class="mini-wf__bar mini-wf__bar--hot" style="left: 30%; width: 68%; background: var(--span-llm);"></div>
+                  </div>
+                  <span style="text-align: right; color: var(--ember); font-weight: 600;">1.25s</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Cost per request -->
+            <article class="spec-cell spec-cell--5">
+              <div>
+                <div class="spec-cell__head">
+                  <span class="spec-cell__tag">
+                    <span class="spec-cell__bar" style="background: var(--span-retrieval);"></span>
+                    02 · Unit Economics
+                  </span>
+                  <span class="mono" style="font-size: 11px; color: var(--ink-muted);">USD / TRACE</span>
+                </div>
+                <h3 class="spec-cell__title">Cost per request</h3>
+                <p class="spec-cell__desc">
+                  Token counts and dollar cost on every model call, rolled up per trace. Know which feature burns the budget before the invoice does.
+                </p>
+              </div>
+              <div class="micro-panel cost-ledger" aria-hidden="true">
+                <div class="cost-row">
+                  <span class="cost-row__model">text-embedding-3-small</span>
+                  <span class="cost-row__tok">112 tok</span>
+                  <span>$0.00001</span>
+                </div>
+                <div class="cost-row">
+                  <span class="cost-row__model">cohere-rerank-v3</span>
+                  <span class="cost-row__tok">12 docs</span>
+                  <span>$0.00020</span>
+                </div>
+                <div class="cost-row">
+                  <span class="cost-row__model">gpt-4o</span>
+                  <span class="cost-row__tok">1,420 / 480 tok</span>
+                  <span>$0.00389</span>
+                </div>
+                <div class="cost-row">
+                  <span>Trace rollup · answer_question</span>
+                  <span class="cost-row__tok">1.9k tok</span>
+                  <span style="color: var(--ember);">$0.00410</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Kill-safe SDKs (Interactive Outage Simulator) -->
+            <article class="spec-cell spec-cell--4">
+              <div>
+                <div class="spec-cell__head">
+                  <span class="spec-cell__tag">
+                    <span class="spec-cell__bar" style="background: var(--span-embed);"></span>
+                    03 · Resilience
+                  </span>
+                  <span class="mono" style="font-size: 11px; color: var(--ok);">PY · TS</span>
+                </div>
+                <h3 class="spec-cell__title">Kill-safe SDKs</h3>
+                <p class="spec-cell__desc">
+                  Python and TypeScript. If Anvil goes down, your app doesn't: traces buffer client-side and the backlog drains itself on reconnect.
+                </p>
+              </div>
+
+              <div class="micro-panel killsafe-box">
+                <div class="killsafe-top">
+                  <span class="killsafe-state" id="ksState">
+                    <span class="status-led" id="ksLed"></span>
+                    <span id="ksStateText">Collector reachable</span>
+                  </span>
+                  <button type="button" class="killsafe-toggle" id="ksToggleBtn">Simulate outage</button>
+                </div>
+                <div class="killsafe-meters">
+                  <div class="killsafe-meter">
+                    <span class="killsafe-meter__k">App Errors</span>
+                    <span class="killsafe-meter__v killsafe-meter__v--ok" id="ksErrors">0</span>
+                  </div>
+                  <div class="killsafe-meter">
+                    <span class="killsafe-meter__k">Buffered</span>
+                    <span class="killsafe-meter__v" id="ksBuffered">0</span>
+                  </div>
+                  <div class="killsafe-meter">
+                    <span class="killsafe-meter__k">Drained</span>
+                    <span class="killsafe-meter__v" id="ksDrained">142</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Search & filters -->
+            <article class="spec-cell spec-cell--4">
+              <div>
+                <div class="spec-cell__head">
+                  <span class="spec-cell__tag">
+                    <span class="spec-cell__bar" style="background: var(--span-retry);"></span>
+                    04 · Query Engine
+                  </span>
+                  <span class="mono" style="font-size: 11px; color: var(--ink-muted);">FULL-TEXT</span>
+                </div>
+                <h3 class="spec-cell__title">Search &amp; filters</h3>
+                <p class="spec-cell__desc">
+                  Free-text search over prompts and outputs, plus filters on status, model, and your own metadata. Errors are one click away.
+                </p>
+              </div>
+
+              <div class="micro-panel">
+                <div class="filter-chips">
+                  <button type="button" class="filter-chip" data-jump-filter="error" data-jump-trace="answer_question">
+                    <span class="filter-chip__k">status:</span><span>error</span>
+                  </button>
+                  <button type="button" class="filter-chip" data-jump-filter="llm" data-jump-trace="answer_question">
+                    <span class="filter-chip__k">model:</span><span>gpt-4o</span>
+                  </button>
+                  <button type="button" class="filter-chip" data-jump-filter="retrieval" data-jump-trace="answer_question">
+                    <span class="filter-chip__k">kind:</span><span>retrieval</span>
+                  </button>
+                  <button type="button" class="filter-chip" data-jump-filter="all" data-jump-trace="sql_analyst_query">
+                    <span class="filter-chip__k">guardrail:</span><span>failed</span>
+                  </button>
+                </div>
+                <div class="filter-hint">Click any filter pill to apply it in the live workbench above ↑</div>
+              </div>
+            </article>
+
+            <!-- 5. Self-hosted & MIT -->
+            <article class="spec-cell spec-cell--4">
+              <div>
+                <div class="spec-cell__head">
+                  <span class="spec-cell__tag">
+                    <span class="spec-cell__bar" style="background: var(--span-root);"></span>
+                    05 · Sovereignty
+                  </span>
+                  <span class="mono" style="font-size: 11px; color: var(--ink-muted);">0 BYTES EGRESS</span>
+                </div>
+                <h3 class="spec-cell__title">Self-hosted &amp; MIT</h3>
+                <p class="spec-cell__desc">
+                  <code class="mono">docker compose up</code> gives you the whole platform on your own hardware. No caps, no nags, and your prompts never leave your network.
+                </p>
+              </div>
+
+              <div class="micro-panel">
+                <div class="vpc-box">
+                  <div class="vpc-box__head">
+                    <span>Your VPC / Localhost</span>
+                    <span style="color: var(--ok);">● Isolated</span>
+                  </div>
+                  <div class="vpc-box__nodes">
+                    <div class="vpc-node"><span>FastAPI</span><span class="vpc-node__role">Ingest</span></div>
+                    <div class="vpc-node"><span>Redis</span><span class="vpc-node__role">Buffer</span></div>
+                    <div class="vpc-node"><span>Postgres</span><span class="vpc-node__role">Store</span></div>
+                    <div class="vpc-node"><span>Next.js</span><span class="vpc-node__role">UI</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Evals & monitors (Coming) -->
+            <article class="spec-cell spec-cell--12">
+              <div class="evals-layout">
+                <div>
+                  <div class="spec-cell__head">
+                    <span class="spec-cell__tag">
+                      <span class="spec-cell__bar" style="background: #b82972;"></span>
+                      06 · Quality Loop
+                    </span>
+                    <span class="coming-badge">Coming</span>
+                  </div>
+                  <h3 class="spec-cell__title">Evals &amp; monitors</h3>
+                  <p class="spec-cell__desc">
+                    Promote real traces into datasets, score them with graders and LLM judges, gate CI on regressions, and catch drift in live traffic.
+                  </p>
+                </div>
+
+                <div class="eval-pipeline" aria-label="Evaluation workflow pipeline">
+                  <div class="eval-stage">
+                    <div class="eval-stage__step">STEP 01</div>
+                    <div class="eval-stage__name">Promote Trace</div>
+                    <div class="eval-stage__detail">One-click save any failed or weird trace to a golden set</div>
+                  </div>
+                  <div class="eval-stage">
+                    <div class="eval-stage__step">STEP 02</div>
+                    <div class="eval-stage__name">Score &amp; Judge</div>
+                    <div class="eval-stage__detail">Deterministic graders + rubric LLM judges per prompt diff</div>
+                  </div>
+                  <div class="eval-stage">
+                    <div class="eval-stage__step">STEP 03</div>
+                    <div class="eval-stage__name">Gate CI PRs</div>
+                    <div class="eval-stage__detail">Block merges when accuracy drops or cost spikes</div>
+                  </div>
+                  <div class="eval-stage">
+                    <div class="eval-stage__step">STEP 04</div>
+                    <div class="eval-stage__name">Live Monitors</div>
+                    <div class="eval-stage__detail">Sample production traffic to catch silent model drift</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instrumentation / SDK Studio -->
+      <section id="instrumentation" class="section" aria-label="SDK instrumentation">
+        <div class="container">
+          <div class="section-index">
+            <span class="section-index__num">02</span>
+            <span class="section-index__rule" aria-hidden="true"></span>
+            <span>Instrumentation</span>
+          </div>
+
+          <div class="sdk-grid">
+            <div class="sdk-copy">
+              <h2 class="section-title">Instrumentation is a decorator, not a migration.</h2>
+              <p>
+                Wrap the function that serves your AI feature. Nested calls — the retriever, the prompt build, the model — become spans on their own. LangChain apps get a callback handler instead.
+              </p>
+
+              <ul class="sdk-points">
+                <li>
+                  <span class="sdk-points__idx">01</span>
+                  <div>
+                    <span class="sdk-points__title">Zero hot-path latency</span>
+                    <span class="sdk-points__body">Spans flush asynchronously on a background worker with client-side ring buffering.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="sdk-points__idx">02</span>
+                  <div>
+                    <span class="sdk-points__title">Automatic nested context</span>
+                    <span class="sdk-points__body">Parent-child span relationships propagate automatically across sync and async calls.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="sdk-points__idx">03</span>
+                  <div>
+                    <span class="sdk-points__title">Built-in token &amp; PII hygiene</span>
+                    <span class="sdk-points__body">Captures token counts and USD cost per call, with optional client-side PII redaction.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="code-studio">
+              <div class="code-studio__head">
+                <div class="code-tabs" role="tablist" aria-label="SDK examples" id="sdkTabs">
+                  <button type="button" class="code-tab is-active" data-sdktab="python" role="tab" aria-selected="true">app.py</button>
+                  <button type="button" class="code-tab" data-sdktab="langchain" role="tab" aria-selected="false">langchain.py</button>
+                  <button type="button" class="code-tab" data-sdktab="typescript" role="tab" aria-selected="false">answer.ts</button>
+                  <button type="button" class="code-tab" data-sdktab="docker" role="tab" aria-selected="false">docker-compose</button>
+                </div>
+                <button type="button" class="code-copy-btn" id="sdkCopyBtn">Copy snippet</button>
+              </div>
+
+              <div class="code-studio__meta">
+                <span id="sdkLangMeta">Python · anvil-sdk</span>
+                <span id="sdkHintMeta">Hover highlighted lines to see emitted spans</span>
+              </div>
+
+              <pre class="code-block" id="sdkCodeBlock" aria-live="polite"></pre>
+
+              <div class="code-emits" id="sdkEmitsBar">
+                <span class="code-emits__label">Emitted spans</span>
+                <div class="code-emits__pills" id="sdkEmitPills"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Self-Host Stack Architecture -->
+      <section id="architecture" class="section" aria-label="Self-hosted stack architecture">
+        <div class="container">
+          <div class="section-index">
+            <span class="section-index__num">03</span>
+            <span class="section-index__rule" aria-hidden="true"></span>
+            <span>Boring, battle-tested stack</span>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Four containers. Everything you already know how to operate.</h2>
+            <a class="btn btn--secondary btn--sm" href="https://github.com/nishanroy561/Anvil" target="_blank" rel="noopener noreferrer">
+              Inspect repo on GitHub ↗
+            </a>
+          </div>
+
+          <div class="arch-strip">
+            <div class="arch-card">
+              <span class="arch-card__layer">Ingest &amp; API</span>
+              <span class="arch-card__tech">FastAPI</span>
+              <p class="arch-card__desc">High-throughput span ingestion, cost calculation, and query endpoints with strict schema validation.</p>
+            </div>
+            <div class="arch-card">
+              <span class="arch-card__layer">Storage</span>
+              <span class="arch-card__tech">Postgres</span>
+              <p class="arch-card__desc">Durable trace trees, full-text prompt search, metadata filters, and zero proprietary data formats.</p>
+            </div>
+            <div class="arch-card">
+              <span class="arch-card__layer">Queue &amp; Cache</span>
+              <span class="arch-card__tech">Redis</span>
+              <p class="arch-card__desc">Absorbs ingestion bursts cleanly so spikes in LLM traffic never backpressure your application.</p>
+            </div>
+            <div class="arch-card">
+              <span class="arch-card__layer">Console</span>
+              <span class="arch-card__tech">Next.js</span>
+              <p class="arch-card__desc">Fast waterfall debugger, cost breakdowns, and filterable trace explorer running right inside your VPC.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="cta-section" aria-label="Get started">
+        <div class="container">
+          <div class="cta-panel">
+            <div>
+              <div class="section-index" style="color: var(--ink-on-iron-muted);">
+                <span class="section-index__num">04</span>
+                <span class="section-index__rule" style="background: #3d3932;" aria-hidden="true"></span>
+                <span>Deploy in 60 seconds</span>
+              </div>
+              <h2 class="cta-panel__title">Your next incident is already traced.</h2>
+              <p class="cta-panel__sub">
+                Spin up Anvil beside your app tonight and read tomorrow's weird answer span by span.
+              </p>
+            </div>
+
+            <div class="cta-panel__actions">
+              <a class="btn btn--ember btn--lg" href="/signup" data-route="signup">
+                <span>Get started free</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--dark-outline btn--lg" href="https://github.com/nishanroy561/Anvil" target="_blank" rel="noopener noreferrer">
+                Clone nishanroy561/Anvil ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <a href="#top" class="brand" aria-label="Anvil">
+            <span class="brand__mark" style="width: 26px; height: 26px;" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M2 7.5H22V10.5L18.5 13H16.5L18 18.5H21V21H3V18.5H6L7.5 13H6.5C3.6 13 2 10.7 2 7.5Z" fill="currentColor"/>
+                <rect x="6" y="4" width="13" height="2" fill="#D9481E"/>
+              </svg>
+            </span>
+            <span class="brand__name" style="font-size: 15px;">Anvil</span>
+          </a>
+          <span class="footer-meta">MIT licensed · self-hosted by default · FastAPI + Postgres + Redis + Next.js</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#workbench">Workbench</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#instrumentation">SDKs</a>
+          <a href="https://github.com/nishanroy561/Anvil" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/login" data-route="login">Sign in</a>
+          <a href="/signup" data-route="signup">Get started</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
